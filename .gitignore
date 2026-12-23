@@ -1,0 +1,71 @@
+
+# ==========================================
+# Experia Intelligence - Git Ignore
+# ==========================================
+
+# Python Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+
+# Model and Embedding Artifacts
+# Keep generated artifacts out of Git unless intentionally selected.
+artifacts/embeddings/
+artifacts/clustering/
+
+# Hugging Face and Model Cache
+.cache/
+.cache/huggingface/
+**/.cache/
+
+# Generated Python Distribution
+build/
+dist/
+*.egg-info/
+
+# Local Database Files (if accidentally created)
+*.db
+*.sqlite
+*.sqlite3

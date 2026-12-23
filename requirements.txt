@@ -1,0 +1,49 @@
+
+# ==========================================
+# Experia Intelligence
+# Python 3.11
+# ==========================================
+
+# Data Processing
+pandas
+numpy
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Natural Language Processing
+nltk
+spacy
+
+# Sentence Embeddings
+sentence-transformers
+
+# Generative AI
+groq
+
+# Structured Output Validation
+pydantic
+
+# Flask Application
+Flask
+python-dotenv
+
+# HTTP Requests
+requests
+
+# Testing
+pytest
+pytest-cov
+
+# Jupyter Environment
+jupyter
+ipykernel
+
+# Utilities
+tqdm
