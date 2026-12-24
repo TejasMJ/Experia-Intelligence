@@ -178,34 +178,112 @@ Rules:
         )
 
     def generate_business_recommendations(self, cluster_summary):
-        """Generate business recommendations from verified cluster statistics."""
+        """Generate structured business recommendations from verified cluster statistics."""
         records = cluster_summary.to_dict(orient="records")
 
         prompt = f"""
-Generate business recommendations using the following verified
-product-level cluster statistics.
+Generate a professional business analysis report using the following
+verified product-level cluster statistics.
 
 Cluster data:
 {json.dumps(records, ensure_ascii=False, default=str)}
 
-Provide:
-1. Highest-priority clusters based on negative sentiment and product count.
-2. Customer experience risks.
-3. Potential improvement opportunities.
-4. Prioritized business recommendations.
-5. Evidence limitations and areas requiring further investigation.
+Follow this exact five-section structure.
 
-Rules:
-- Use the supplied counts and percentages accurately.
-- Do not invent dataset size or cluster count.
-- Consider both negative percentage and cluster size.
+## 1. Highest-Priority Clusters
+
+Provide a concise introduction explaining the prioritization approach.
+
+Present a Markdown table:
+
+| Rank | Cluster | Product Count | Negative Count | Negative % | Assessment |
+
+Requirements:
+- Consider both negative sentiment percentage and product count.
+- Highlight clusters with very small samples.
+- Explain why extreme percentages from small samples require caution.
+- Do not imply that the ranking uses a calculated risk score.
+
+## 2. Customer Experience Risks
+
+Present a Markdown table:
+
+| Risk Area | Supporting Evidence | Potential Business Impact |
+
+Requirements:
+- Explain the customer experience concern.
+- Include relevant cluster counts and percentages.
+- Distinguish observed sentiment from potential business consequences.
+- Do not claim churn, margin loss, or brand damage without supporting data.
+
+## 3. Potential Improvement Opportunities
+
+Present a Markdown table:
+
+| Opportunity | Supporting Rationale | Hypothesis |
+
+Requirements:
+- Connect every opportunity to an observed finding.
+- Clearly label proposed interventions as hypotheses.
+- Do not present unverified product defects as established facts.
+
+## 4. Prioritized Business Recommendations
+
+Present recommendations as individually numbered subsections.
+
+Use this format for every recommendation:
+
+### 1. Recommendation title
+
+**Supporting Evidence:** Explain the relevant cluster findings.
+
+**Recommended Action:** Describe the proposed business action.
+
+**Expected Benefit:** State the potential benefit qualitatively without inventing measurable outcomes.
+
+Requirements:
+- Prioritize recommendations using the available evidence.
+- Make actions specific and practical.
+- Avoid repeating identical evidence unnecessarily.
+
+## 5. Evidence Limitations & Further Investigation
+
+### Evidence Limitations
+
+Use a numbered list explaining the limitations of the available data.
+
+### Recommended Further Investigation
+
+Use a numbered list describing practical analyses that could validate the findings.
+
+GENERAL FORMATTING RULES:
+
+- Return clean, properly structured Markdown.
+- Use exactly five main sections with consistent heading levels.
+- Use bold formatting for important metrics and cluster names.
+- Keep table descriptions concise and readable.
+- Add appropriate spacing between headings, paragraphs, and tables.
+- Avoid excessively long paragraphs.
+- Do not repeat the same evidence unnecessarily.
+- Maintain a professional business intelligence reporting tone.
+- Do not wrap the complete response in Markdown code fences.
+
+ANALYTICAL RULES:
+
+- Use supplied counts and percentages accurately.
+- Do not invent dataset size, cluster count, or additional metrics.
+- Consider both negative percentage and product count.
 - Explicitly qualify clusters with small product counts.
 - Do not infer specific product defects from aggregate sentiment alone.
-- Label unverified interventions as hypotheses.
+- Distinguish observed findings, potential risks, and hypotheses.
 - Do not claim measurable business benefits without supporting data.
+- Do not introduce unsupported business conclusions.
 """
         return self._generate(
-            "You are a business intelligence analyst. Produce evidence-grounded recommendations and distinguish findings from hypotheses.",
+            "You are a senior business intelligence analyst. Produce structured, "
+            "professional, evidence-grounded business reports. Follow the requested "
+            "Markdown structure exactly and distinguish verified findings from "
+            "interpretations and hypotheses.",
             prompt,
-            max_tokens=1800,
+            max_tokens=3000,
         )

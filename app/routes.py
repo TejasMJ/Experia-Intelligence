@@ -1,4 +1,11 @@
 
+import math
+import bleach
+import markdown
+
+import numpy as np
+import pandas as pd
+
 from flask import Blueprint, current_app, jsonify, render_template, request
 
 from app.feedback_engine import FeedbackEngine
@@ -10,6 +17,10 @@ main = Blueprint("main", __name__)
 feedback_engine = None
 ai_engine = None
 
+
+# ---------------------------------------------------------
+# Engine Initialization
+# ---------------------------------------------------------
 
 def get_feedback_engine():
     global feedback_engine
@@ -30,6 +41,85 @@ def get_ai_engine():
 
 
 # ---------------------------------------------------------
+# Markdown Rendering and Sanitization
+# ---------------------------------------------------------
+
+ALLOWED_TAGS = [
+    "h1", "h2", "h3", "h4",
+    "p", "br", "hr",
+    "strong", "b", "em", "i",
+    "ul", "ol", "li",
+    "blockquote",
+    "table", "thead", "tbody", "tr", "th", "td",
+    "code", "pre",
+    "a",
+]
+
+
+ALLOWED_ATTRIBUTES = {
+    "a": ["href", "title"],
+}
+
+
+def render_safe_markdown(content):
+    """Convert Markdown into sanitized HTML."""
+
+    if not isinstance(content, str):
+        return ""
+
+    rendered_html = markdown.markdown(
+        content,
+        extensions=[
+            "tables",
+            "fenced_code",
+            "sane_lists",
+        ],
+    )
+
+    return bleach.clean(
+        rendered_html,
+        tags=ALLOWED_TAGS,
+        attributes=ALLOWED_ATTRIBUTES,
+        protocols=["http", "https", "mailto"],
+        strip=True,
+    )
+
+
+# ---------------------------------------------------------
+# JSON Serialization Helpers
+# ---------------------------------------------------------
+
+def sanitize_records(value):
+    if isinstance(value, dict):
+        return {
+            key: sanitize_records(item)
+            for key, item in value.items()
+        }
+
+    if isinstance(value, (list, tuple)):
+        return [sanitize_records(item) for item in value]
+
+    if isinstance(value, (float, np.floating)):
+        number = float(value)
+        return number if math.isfinite(number) else None
+
+    if isinstance(value, np.integer):
+        return int(value)
+
+    if isinstance(value, np.bool_):
+        return bool(value)
+
+    if pd.isna(value) if not isinstance(value, (dict, list, tuple)) else False:
+        return None
+
+    return value
+
+
+def safe_json(data, status=200):
+    return jsonify(sanitize_records(data)), status
+
+
+# ---------------------------------------------------------
 # Page Routes
 # ---------------------------------------------------------
 
@@ -44,10 +134,14 @@ def dashboard():
 
     return render_template(
         "dashboard.html",
-        overview=engine.get_feedback_overview(),
-        clusters=engine.get_cluster_insights().to_dict(orient="records"),
-        sentiment=engine.data_engine.get_sentiment_distribution().to_dict(
-            orient="records"
+        overview=sanitize_records(engine.get_feedback_overview()),
+        clusters=sanitize_records(
+            engine.get_cluster_insights().to_dict(orient="records")
+        ),
+        sentiment=sanitize_records(
+            engine.data_engine.get_sentiment_distribution().to_dict(
+                orient="records"
+            )
         ),
     )
 
@@ -59,16 +153,20 @@ def insights():
     evaluation = engine.data_engine.experiment_summary
 
     if evaluation is not None:
-        evaluation = evaluation.to_dict(orient="records")
+        evaluation = sanitize_records(
+            evaluation.to_dict(orient="records")
+        )
     else:
         evaluation = []
 
     return render_template(
         "insights.html",
-        overview=engine.get_feedback_overview(),
-        clusters=engine.get_cluster_insights().to_dict(orient="records"),
-        priority_clusters=engine.get_priority_clusters().to_dict(
-            orient="records"
+        overview=sanitize_records(engine.get_feedback_overview()),
+        clusters=sanitize_records(
+            engine.get_cluster_insights().to_dict(orient="records")
+        ),
+        priority_clusters=sanitize_records(
+            engine.get_priority_clusters().to_dict(orient="records")
         ),
         evaluation=evaluation,
     )
@@ -80,14 +178,15 @@ def insights():
 
 @main.route("/api/overview")
 def api_overview():
-    return jsonify(get_feedback_engine().get_feedback_overview())
+    result = get_feedback_engine().get_feedback_overview()
+    return safe_json(result)
 
 
 @main.route("/api/clusters")
 def api_clusters():
     clusters = get_feedback_engine().get_cluster_insights()
 
-    return jsonify({
+    return safe_json({
         "clusters": clusters.to_dict(orient="records")
     })
 
@@ -96,7 +195,7 @@ def api_clusters():
 def api_sentiment():
     sentiment = get_feedback_engine().data_engine.get_sentiment_distribution()
 
-    return jsonify({
+    return safe_json({
         "sentiment": sentiment.to_dict(orient="records")
     })
 
@@ -117,7 +216,7 @@ def api_products():
 
     records = results.to_dict(orient="records")
 
-    return jsonify({
+    return safe_json({
         "products": records,
         "total": len(records),
     })
@@ -128,9 +227,13 @@ def api_product_detail(product_id):
     product = get_feedback_engine().get_product_feedback(product_id)
 
     if product is None:
-        return jsonify({"error": "Product not found."}), 404
+        return safe_json({
+            "error": "Product not found."
+        }, 404)
 
-    return jsonify({"product": product})
+    return safe_json({
+        "product": product
+    })
 
 
 @main.route("/api/cluster/<path:cluster_label>/samples")
@@ -138,7 +241,7 @@ def api_cluster_samples(cluster_label):
     engine = get_feedback_engine()
     samples = engine.get_cluster_feedback_samples(cluster_label)
 
-    return jsonify({
+    return safe_json({
         "samples": samples.to_dict(orient="records")
     })
 
@@ -153,13 +256,16 @@ def api_product_insights(product_id):
     product = engine.get_product_feedback(product_id)
 
     if product is None:
-        return jsonify({"error": "Product not found."}), 404
+        return safe_json({
+            "error": "Product not found."
+        }, 404)
 
     try:
         result = get_ai_engine().generate_product_insights(product)
 
-        return jsonify({
-            "insights": result
+        return safe_json({
+            "insights": result,
+            "insights_html": render_safe_markdown(result),
         })
 
     except Exception:
@@ -167,9 +273,9 @@ def api_product_insights(product_id):
             "Product insight generation failed."
         )
 
-        return jsonify({
+        return safe_json({
             "error": "Unable to generate product insights."
-        }), 502
+        }, 502)
 
 
 @main.route("/api/ai/cluster-summary", methods=["POST"])
@@ -181,16 +287,16 @@ def api_cluster_summary():
     limit = payload.get("limit", 5)
 
     if not cluster_label:
-        return jsonify({
+        return safe_json({
             "error": "Cluster label is required."
-        }), 400
+        }, 400)
 
     try:
         limit = max(1, min(int(limit), 10))
     except (TypeError, ValueError):
-        return jsonify({
+        return safe_json({
             "error": "Invalid sample limit."
-        }), 400
+        }, 400)
 
     samples = engine.get_cluster_feedback_samples(
         cluster_label,
@@ -198,9 +304,9 @@ def api_cluster_summary():
     )
 
     if samples.empty:
-        return jsonify({
+        return safe_json({
             "error": "Cluster not found."
-        }), 404
+        }, 404)
 
     try:
         result = get_ai_engine().generate_cluster_summary(
@@ -208,8 +314,9 @@ def api_cluster_summary():
             samples,
         )
 
-        return jsonify({
-            "summary": result
+        return safe_json({
+            "summary": result,
+            "summary_html": render_safe_markdown(result),
         })
 
     except Exception:
@@ -217,9 +324,9 @@ def api_cluster_summary():
             "Cluster summary generation failed."
         )
 
-        return jsonify({
+        return safe_json({
             "error": "Unable to generate cluster summary."
-        }), 502
+        }, 502)
 
 
 @main.route("/api/ai/extract/<product_id>", methods=["POST"])
@@ -228,14 +335,14 @@ def api_extract_feedback(product_id):
     product = engine.get_product_feedback(product_id)
 
     if product is None:
-        return jsonify({
+        return safe_json({
             "error": "Product not found."
-        }), 404
+        }, 404)
 
     try:
         result = get_ai_engine().extract_feedback(product)
 
-        return jsonify({
+        return safe_json({
             "extraction": result
         })
 
@@ -244,9 +351,9 @@ def api_extract_feedback(product_id):
             "Feedback extraction failed."
         )
 
-        return jsonify({
+        return safe_json({
             "error": "Unable to extract feedback."
-        }), 502
+        }, 502)
 
 
 @main.route("/api/ai/compare", methods=["POST"])
@@ -257,9 +364,14 @@ def api_compare_products():
     product_b_id = payload.get("product_b_id")
 
     if not product_a_id or not product_b_id:
-        return jsonify({
+        return safe_json({
             "error": "Both product IDs are required."
-        }), 400
+        }, 400)
+
+    if product_a_id == product_b_id:
+        return safe_json({
+            "error": "Select two different products."
+        }, 400)
 
     engine = get_feedback_engine()
 
@@ -267,9 +379,9 @@ def api_compare_products():
     product_b = engine.get_product_feedback(product_b_id)
 
     if product_a is None or product_b is None:
-        return jsonify({
+        return safe_json({
             "error": "One or both products were not found."
-        }), 404
+        }, 404)
 
     try:
         result = get_ai_engine().generate_comparative_analysis(
@@ -277,8 +389,9 @@ def api_compare_products():
             product_b,
         )
 
-        return jsonify({
-            "comparison": result
+        return safe_json({
+            "comparison": result,
+            "comparison_html": render_safe_markdown(result),
         })
 
     except Exception:
@@ -286,9 +399,9 @@ def api_compare_products():
             "Comparative analysis failed."
         )
 
-        return jsonify({
+        return safe_json({
             "error": "Unable to generate comparative analysis."
-        }), 502
+        }, 502)
 
 
 @main.route("/api/ai/business-recommendations", methods=["POST"])
@@ -300,8 +413,9 @@ def api_business_recommendations():
             engine.get_cluster_insights()
         )
 
-        return jsonify({
-            "recommendations": result
+        return safe_json({
+            "recommendations": result,
+            "recommendations_html": render_safe_markdown(result),
         })
 
     except Exception:
@@ -309,9 +423,9 @@ def api_business_recommendations():
             "Business recommendation generation failed."
         )
 
-        return jsonify({
+        return safe_json({
             "error": "Unable to generate business recommendations."
-        }), 502
+        }, 502)
 
 
 # ---------------------------------------------------------
@@ -324,10 +438,10 @@ def api_evaluation():
     summary = data_engine.experiment_summary
 
     if summary is None:
-        return jsonify({
+        return safe_json({
             "error": "Evaluation summary is unavailable."
-        }), 404
+        }, 404)
 
-    return jsonify({
+    return safe_json({
         "evaluation": summary.to_dict(orient="records")
     })

@@ -366,8 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (input) {
                 input.value = productId;
-                document.getElementById("productInsightId")
-                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                input.scrollIntoView({ behavior: "smooth", block: "center" });
             }
         });
     }
@@ -382,24 +381,41 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderAIOutput(result) {
         if (!outputElement) return;
 
-        const content =
-            result.result ??
-            result.analysis ??
-            result.insights ??
-            result.summary ??
-            result.recommendations ??
-            result.extraction ??
-            result;
+        const htmlContent =
+            result.insights_html ??
+            result.summary_html ??
+            result.comparison_html ??
+            result.recommendations_html;
 
-        outputElement.innerHTML = `
-            <div class="ai-result">
-                <pre>${escapeHTML(
-                    typeof content === "string"
-                        ? content
-                        : JSON.stringify(content, null, 2)
-                )}</pre>
-            </div>
-        `;
+        if (typeof htmlContent === "string" && htmlContent.trim()) {
+            outputElement.innerHTML = `
+                <div class="ai-result ai-markdown">
+                    ${htmlContent}
+                </div>
+            `;
+        } else {
+            const content =
+                result.result ??
+                result.analysis ??
+                result.insights ??
+                result.summary ??
+                result.recommendations ??
+                result.extraction ??
+                result;
+
+            const formattedContent = typeof content === "string"
+                ? content
+                : JSON.stringify(content, null, 2);
+
+            const pre = document.createElement("pre");
+            pre.textContent = formattedContent;
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "ai-result";
+            wrapper.appendChild(pre);
+
+            outputElement.replaceChildren(wrapper);
+        }
 
         if (outputStatus) outputStatus.textContent = "ANALYSIS COMPLETED";
     }
