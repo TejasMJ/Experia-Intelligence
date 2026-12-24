@@ -124,7 +124,7 @@ class DataEngine:
 
         return {
             "total_products": total_products,
-            "total_clusters": int(self.df["cluster"].nunique()),
+            "total_clusters": int(self.df["feedback_cluster"].nunique()),
             "positive_products": int(sentiment_counts.get("POSITIVE", 0)),
             "negative_products": int(sentiment_counts.get("NEGATIVE", 0)),
             "average_rating": round(float(self.df["rating"].mean()), 2),
