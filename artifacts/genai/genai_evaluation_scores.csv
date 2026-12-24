@@ -1,0 +1,31 @@
+experiment,dimension,score,evaluation_notes
+Product-Level Feedback Insights,Factual Consistency,3,"Mostly consistent with feedback, but incorrectly claimed a steam-burst feature."
+Product-Level Feedback Insights,Evidence Groundedness,3,"Most findings were supported, but some claims and recommendations exceeded the evidence."
+Product-Level Feedback Insights,Relevance,5,"Directly addressed product experience, strengths, weaknesses, and improvements."
+Product-Level Feedback Insights,Completeness,4,"Covered the requested areas with useful detail, although some source contradictions were not explained."
+Product-Level Feedback Insights,Actionability,3,"Provided practical suggestions, but some were based on an incorrectly identified product feature."
+Product-Level Feedback Insights,Unsupported Claims,2,Included an incorrect steam-burst claim and recommendations based on that claim.
+Cluster-Level Feedback Summary,Factual Consistency,3,"Several themes were plausible, but some claims were not corroborated by the inspected reference examples."
+Cluster-Level Feedback Summary,Evidence Groundedness,3,"The summary included evidence-like examples, but their support could not be established from the inspected samples."
+Cluster-Level Feedback Summary,Relevance,5,"Addressed common experiences, positive and negative themes, and improvement opportunities for charging cables."
+Cluster-Level Feedback Summary,Completeness,3,Covered several themes but omitted connector failure and warranty accessibility found in the inspected examples.
+Cluster-Level Feedback Summary,Actionability,4,"Provided practical suggestions concerning product descriptions, compatibility, and performance expectations."
+Cluster-Level Feedback Summary,Unsupported Claims,3,Included claims that were not corroborated by the inspected reference examples.
+Structured Feedback Extraction,Factual Consistency,4,"Most extracted themes reflected the source feedback, but the water tank recommendation assumed an unverified defect."
+Structured Feedback Extraction,Evidence Groundedness,4,"Most themes were directly supported, although some improvement recommendations went beyond the available evidence."
+Structured Feedback Extraction,Relevance,5,"The extraction covered the requested positive themes, negative themes, complaints, and recommendations."
+Structured Feedback Extraction,Completeness,4,Captured the main feedback themes but did not preserve important context around water leakage and steam functionality.
+Structured Feedback Extraction,Actionability,3,"Recommendations were understandable, but some proposed product changes were not sufficiently supported."
+Structured Feedback Extraction,Unsupported Claims,3,The recommendation to seal water tank leaks and enhance steam power was not fully established by the source.
+Comparative Feedback Analysis,Factual Consistency,4,"Most product observations matched the source feedback, with some overgeneralized conclusions."
+Comparative Feedback Analysis,Evidence Groundedness,4,"Most product strengths and weaknesses were supported, but some recommendations exceeded the evidence."
+Comparative Feedback Analysis,Relevance,5,"Addressed the requested comparison of product experiences, differences, and improvement areas."
+Comparative Feedback Analysis,Completeness,4,"Covered major comparison dimensions, although some feedback context was simplified."
+Comparative Feedback Analysis,Actionability,3,"Provided practical recommendations, but some proposed changes were not sufficiently validated."
+Comparative Feedback Analysis,Unsupported Claims,3,Some recommendations and generalized product conclusions extended beyond the inspected evidence.
+Business Recommendations,Factual Consistency,3,"Most cluster statistics were accurate, but the dataset size, cluster count, and priority ordering contained errors."
+Business Recommendations,Evidence Groundedness,2,Several proposed interventions were not directly supported by the available aggregate feedback statistics.
+Business Recommendations,Relevance,5,"Addressed business priorities, customer experience risks, and improvement opportunities."
+Business Recommendations,Completeness,4,"Covered major clusters, risks, strategies, and recommendations, but did not adequately qualify small-sample findings."
+Business Recommendations,Actionability,3,"Provided specific actions, although several required further investigation and validation."
+Business Recommendations,Unsupported Claims,2,Several product-specific interventions and expected business benefits lacked direct supporting evidence.
