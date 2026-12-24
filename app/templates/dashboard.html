@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e14">
+    <title>Dashboard | Experia Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body class="app-page">
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <a href="{{ url_for('main.index') }}" class="brand sidebar-brand">
+                <span class="brand-symbol"><span></span><span></span><span></span></span>
+                <span class="brand-name">experia<span> intelligence</span></span>
+            </a>
+
+            <div class="sidebar-section-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('main.index') }}" class="sidebar-link">
+                    <span>⌂</span> Home
+                </a>
+                <a href="{{ url_for('main.dashboard') }}" class="sidebar-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="{{ url_for('main.insights') }}" class="sidebar-link">
+                    <span>✧</span> AI Insights
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    Intelligence engine
+                    <span class="status-active">Ready</span>
+                </div>
+                <a href="{{ url_for('main.index') }}" class="sidebar-back">← Back to website</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <span class="section-eyebrow">CUSTOMER INTELLIGENCE / OVERVIEW</span>
+                    <h1>Analytics <span class="muted-heading">workspace.</span></h1>
+                    <p>Explore product feedback, sentiment patterns, and semantic themes.</p>
+                </div>
+
+                <div class="header-actions">
+                    <span class="data-status"><span class="status-dot"></span> Dataset loaded</span>
+                    <button class="icon-button" id="refreshDashboard" title="Refresh dashboard">↻</button>
+                </div>
+            </header>
+
+            <section class="dashboard-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">AT A GLANCE</span>
+                        <h2>Intelligence overview</h2>
+                    </div>
+                    <span class="subtle-label">PRODUCT-LEVEL ANALYSIS</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Products analyzed</span>
+                            <span class="kpi-icon">◈</span>
+                        </div>
+                        <strong id="totalProducts">{{ overview.total_products|default(1351) }}</strong>
+                        <span class="kpi-caption">Aggregated feedback records</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Semantic clusters</span>
+                            <span class="kpi-icon">⌘</span>
+                        </div>
+                        <strong id="totalClusters">{{ overview.total_clusters|default(11) }}</strong>
+                        <span class="kpi-caption">Discovered feedback themes</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Positive predictions</span>
+                            <span class="kpi-icon positive-icon">↗</span>
+                        </div>
+                        <strong id="positivePercentage">{{ "%.1f"|format(overview.positive_percentage|default(64.32)) }}%</strong>
+                        <span class="kpi-caption">Model-predicted positive sentiment</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">Negative predictions</span>
+                            <span class="kpi-icon negative-icon">↘</span>
+                        </div>
+                        <strong id="negativePercentage">{{ "%.1f"|format(overview.negative_percentage|default(35.68)) }}%</strong>
+                        <span class="kpi-caption">Model-predicted negative sentiment</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">SENTIMENT INTELLIGENCE</span>
+                        <h2>Understanding the sentiment landscape</h2>
+                    </div>
+                    <span class="subtle-label">MODEL PREDICTIONS</span>
+                </div>
+
+                <div class="analytics-grid">
+                    <article class="panel sentiment-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Sentiment distribution</h3>
+                                <p>Predicted sentiment across analyzed products</p>
+                            </div>
+                        </div>
+                        <div id="sentimentChart" class="chart-container"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Rating distribution</h3>
+                                <p>Product rating profile</p>
+                            </div>
+                        </div>
+                        <div id="ratingChart" class="chart-container"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">SEMANTIC DISCOVERY</span>
+                        <h2>Feedback cluster intelligence</h2>
+                        <p class="section-description">Explore the themes discovered through semantic clustering.</p>
+                    </div>
+                    <a href="{{ url_for('main.insights') }}" class="text-link">Explore AI insights →</a>
+                </div>
+
+                <article class="panel cluster-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Cluster overview</h3>
+                            <p>Product distribution across semantic themes</p>
+                        </div>
+                    </div>
+                    <div id="clusterChart" class="cluster-chart"></div>
+
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>CLUSTER THEME</th>
+                                    <th>PRODUCTS</th>
+                                    <th>POSITIVE</th>
+                                    <th>NEGATIVE</th>
+                                    <th>NEGATIVE SHARE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clusterTableBody">
+                                {% for cluster in clusters %}
+                                <tr>
+                                    <td class="table-primary">{{ cluster.cluster_label }}</td>
+                                    <td>{{ cluster.product_count }}</td>
+                                    <td class="positive-text">{{ cluster.positive_count }}</td>
+                                    <td class="negative-text">{{ cluster.negative_count }}</td>
+                                    <td>
+                                        <span class="percentage-pill">{{ "%.1f"|format(cluster.negative_percentage) }}%</span>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="empty-state">Cluster data is not available.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">PRODUCT EXPLORER</span>
+                        <h2>Explore product feedback</h2>
+                        <p class="section-description">Search and filter the product-level intelligence dataset.</p>
+                    </div>
+                </div>
+
+                <article class="panel explorer-panel">
+                    <div class="filter-toolbar">
+                        <div class="search-field">
+                            <span>⌕</span>
+                            <input type="search" id="productSearch" placeholder="Search products or feedback...">
+                        </div>
+
+                        <select id="sentimentFilter">
+                            <option value="">All sentiment</option>
+                            <option value="POSITIVE">Positive</option>
+                            <option value="NEGATIVE">Negative</option>
+                        </select>
+
+                        <select id="clusterFilter">
+                            <option value="">All clusters</option>
+                            {% for cluster in clusters %}
+                            <option value="{{ cluster.cluster_label }}">{{ cluster.cluster_label }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <button class="btn-secondary filter-button" id="searchProducts">Apply filters</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT</th>
+                                    <th>RATING</th>
+                                    <th>PREDICTED SENTIMENT</th>
+                                    <th>CONFIDENCE</th>
+                                    <th>SEMANTIC THEME</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Loading product intelligence...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="productResultCount">Loading products...</span>
+                        <button class="text-link" id="loadMoreProducts">Load more →</button>
+                    </div>
+                </article>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>EXPERIA INTELLIGENCE</span>
+                <span>AI-powered customer feedback intelligence</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        window.EXPERIA_DATA = {
+            overview: {{ overview|tojson }},
+            clusters: {{ clusters|tojson }},
+            sentiment: {{ sentiment|tojson }}
+        };
+    </script>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

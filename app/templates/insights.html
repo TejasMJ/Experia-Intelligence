@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e14">
+    <title>AI Insights | Experia Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="app-page">
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <a href="{{ url_for('main.index') }}" class="brand sidebar-brand">
+                <span class="brand-symbol"><span></span><span></span><span></span></span>
+                <span class="brand-name">experia<span> intelligence</span></span>
+            </a>
+
+            <div class="sidebar-section-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('main.index') }}" class="sidebar-link">
+                    <span>⌂</span> Home
+                </a>
+                <a href="{{ url_for('main.dashboard') }}" class="sidebar-link">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="{{ url_for('main.insights') }}" class="sidebar-link active">
+                    <span>✧</span> AI Insights
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    Intelligence engine
+                    <span class="status-active">Ready</span>
+                </div>
+                <a href="{{ url_for('main.index') }}" class="sidebar-back">← Back to website</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <span class="section-eyebrow">GENERATIVE AI / INTELLIGENCE</span>
+                    <h1>AI <span class="muted-heading">insights.</span></h1>
+                    <p>Explore customer feedback through evidence-informed generative AI analysis.</p>
+                </div>
+                <div class="header-actions">
+                    <span class="data-status"><span class="status-dot"></span> AI engine available on demand</span>
+                </div>
+            </header>
+
+            <section class="ai-intro-panel">
+                <div class="ai-intro-content">
+                    <span class="section-eyebrow">THE GENERATIVE INTELLIGENCE LAYER</span>
+                    <h2>From feedback signals<br>to meaningful insights.</h2>
+                    <p>
+                        Explore product experiences, compare feedback patterns,
+                        summarize semantic clusters, and generate business
+                        recommendations using the available analytical evidence.
+                    </p>
+                </div>
+                <div class="ai-intro-symbol">✧</div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">AI CAPABILITIES</span>
+                        <h2>Choose an intelligence workflow</h2>
+                    </div>
+                </div>
+
+                <div class="ai-workflow-grid">
+
+                    <article class="ai-workflow-card">
+                        <div class="workflow-top">
+                            <span class="capability-icon">◈</span>
+                            <span class="capability-number">01 / PRODUCT</span>
+                        </div>
+                        <h3>Product feedback insights</h3>
+                        <p>Generate a structured overview of a product's aggregated feedback, strengths, concerns, and improvement opportunities.</p>
+                        <div class="workflow-control">
+                            <label for="productInsightId">Product ID</label>
+                            <input type="text" id="productInsightId" placeholder="Enter product ID">
+                            <button class="btn-primary workflow-button" id="generateProductInsights">
+                                Generate insights <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="ai-workflow-card">
+                        <div class="workflow-top">
+                            <span class="capability-icon">⌘</span>
+                            <span class="capability-number">02 / CLUSTER</span>
+                        </div>
+                        <h3>Cluster-level summary</h3>
+                        <p>Summarize a semantic theme using its available product-level feedback examples and cluster statistics.</p>
+                        <div class="workflow-control">
+                            <label for="clusterInsightSelect">Semantic cluster</label>
+                            <select id="clusterInsightSelect">
+                                <option value="">Select a cluster</option>
+                                {% for cluster in clusters %}
+                                <option value="{{ cluster.cluster_label }}">{{ cluster.cluster_label }} ({{ cluster.product_count }} products)</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn-primary workflow-button" id="generateClusterSummary">
+                                Summarize cluster <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="ai-workflow-card">
+                        <div class="workflow-top">
+                            <span class="capability-icon">⌗</span>
+                            <span class="capability-number">03 / EXTRACTION</span>
+                        </div>
+                        <h3>Structured feedback extraction</h3>
+                        <p>Extract structured product feedback attributes from the available aggregated feedback context.</p>
+                        <div class="workflow-control">
+                            <label for="extractionProductId">Product ID</label>
+                            <input type="text" id="extractionProductId" placeholder="Enter product ID">
+                            <button class="btn-primary workflow-button" id="extractFeedback">
+                                Extract feedback <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="ai-workflow-card">
+                        <div class="workflow-top">
+                            <span class="capability-icon">⇄</span>
+                            <span class="capability-number">04 / COMPARISON</span>
+                        </div>
+                        <h3>Comparative analysis</h3>
+                        <p>Compare two products to identify differences in their available feedback themes, strengths, and concerns.</p>
+                        <div class="workflow-control">
+                            <label for="compareProductA">First product ID</label>
+                            <input type="text" id="compareProductA" placeholder="Enter first product ID">
+                            <label for="compareProductB">Second product ID</label>
+                            <input type="text" id="compareProductB" placeholder="Enter second product ID">
+                            <button class="btn-primary workflow-button" id="compareProducts">
+                                Compare products <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="ai-workflow-card recommendation-card">
+                        <div class="workflow-top">
+                            <span class="capability-icon">✧</span>
+                            <span class="capability-number">05 / STRATEGY</span>
+                        </div>
+                        <h3>Business recommendations</h3>
+                        <p>Generate evidence-informed priorities and potential improvement directions from aggregated cluster statistics.</p>
+                        <div class="workflow-control">
+                            <label>Analysis scope</label>
+                            <div class="scope-indicator">
+                                <span class="status-dot"></span>
+                                All available semantic clusters
+                            </div>
+                            <button class="btn-primary workflow-button" id="generateRecommendations">
+                                Generate recommendations <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">GENERATED OUTPUT</span>
+                        <h2>Intelligence workspace</h2>
+                        <p class="section-description">Your generated analysis will appear here.</p>
+                    </div>
+                    <button class="text-link" id="clearAIOutput">Clear output ×</button>
+                </div>
+
+                <article class="panel ai-output-panel">
+                    <div class="output-header">
+                        <div class="output-indicator">
+                            <span class="status-dot"></span>
+                            <span id="outputStatus">AWAITING ANALYSIS</span>
+                        </div>
+                        <span class="subtle-label">GENERATIVE AI OUTPUT</span>
+                    </div>
+
+                    <div id="aiOutput" class="ai-output-content">
+                        <div class="output-empty">
+                            <span class="empty-symbol">✧</span>
+                            <h3>Insights will appear here.</h3>
+                            <p>Select an AI workflow above to begin exploring your feedback intelligence.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="dashboard-section evaluation-section">
+                <div class="section-topline">
+                    <div>
+                        <span class="section-eyebrow">MODEL QUALITY</span>
+                        <h2>GenAI evaluation overview</h2>
+                        <p class="section-description">Manual evaluation results across five experiments and six quality dimensions.</p>
+                    </div>
+                </div>
+
+                <div class="evaluation-grid">
+                    <article class="kpi-card">
+                        <span class="kpi-label">Overall evaluation score</span>
+                        <strong>{{ evaluation.overall_mean|default(3.53) }}/5</strong>
+                        <span class="kpi-caption">Mean across 30 manual ratings</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-label">Experiments evaluated</span>
+                        <strong>{{ evaluation.experiment_count|default(5) }}</strong>
+                        <span class="kpi-caption">Distinct GenAI workflows</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-label">Evaluation dimensions</span>
+                        <strong>{{ evaluation.dimension_count|default(6) }}</strong>
+                        <span class="kpi-caption">Quality assessment criteria</span>
+                    </article>
+                </div>
+
+                <article class="panel evaluation-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Dimension-level evaluation</h3>
+                            <p>Mean manual evaluation score on a five-point scale</p>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-dimensions">
+                        {% for dimension in evaluation.dimensions|default([]) %}
+                        <div class="dimension-row">
+                            <span>{{ dimension.dimension }}</span>
+                            <div class="dimension-track">
+                                <div class="dimension-fill" style="width: {{ dimension.score * 20 }}%"></div>
+                            </div>
+                            <strong>{{ "%.2f"|format(dimension.score) }}</strong>
+                        </div>
+                        {% else %}
+                        <div class="empty-state">Evaluation dimension details are not available.</div>
+                        {% endfor %}
+                    </div>
+                </article>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>EXPERIA INTELLIGENCE</span>
+                <span>Generative AI insights are evidence-informed and require human review.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        window.EXPERIA_DATA = {
+            clusters: {{ clusters|tojson }},
+            evaluation: {{ evaluation|tojson }}
+        };
+    </script>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

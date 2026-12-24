@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e14">
+    <title>Experia Intelligence | Customer Feedback Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="landing-page">
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+        <a href="{{ url_for('main.index') }}" class="brand">
+            <span class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="brand-name">experia<span> intelligence</span></span>
+        </a>
+
+        <nav class="header-nav">
+            <a href="#platform">Platform</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+        </nav>
+
+        <a href="{{ url_for('main.dashboard') }}" class="header-cta">
+            Explore platform
+            <span>↗</span>
+        </a>
+    </header>
+
+    <main>
+
+        <section class="hero-section">
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    INTELLIGENCE BEYOND THE RATING
+                </div>
+
+                <h1>
+                    Understand what<br>
+                    your customers<br>
+                    <span class="gradient-text">are really saying.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Transform aggregated customer feedback into meaningful
+                    product intelligence. Discover sentiment patterns,
+                    uncover emerging themes, and turn customer experiences
+                    into evidence-informed business insights.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('main.dashboard') }}" class="btn-primary">
+                        Explore intelligence
+                        <span>→</span>
+                    </a>
+
+                    <a href="{{ url_for('main.insights') }}" class="btn-secondary">
+                        Discover AI insights
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-line"></span>
+                    Semantic intelligence. Sentiment analysis. Generative AI.
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+
+                <div class="intelligence-card">
+                    <div class="visual-card-header">
+                        <div>
+                            <span class="visual-label">INTELLIGENCE OVERVIEW</span>
+                            <h3>Feedback landscape</h3>
+                        </div>
+                        <span class="live-indicator">ANALYTICS</span>
+                    </div>
+
+                    <div class="visual-metrics">
+                        <div class="visual-metric">
+                            <span>Products analyzed</span>
+                            <strong>1,351</strong>
+                            <small>Aggregated feedback records</small>
+                        </div>
+
+                        <div class="visual-metric">
+                            <span>Semantic clusters</span>
+                            <strong>11</strong>
+                            <small>Discovered feedback themes</small>
+                        </div>
+                    </div>
+
+                    <div class="visual-divider"></div>
+
+                    <div class="sentiment-heading">
+                        <span>Predicted sentiment distribution</span>
+                        <span>Model output</span>
+                    </div>
+
+                    <div class="sentiment-bar">
+                        <div class="sentiment-positive"></div>
+                        <div class="sentiment-negative"></div>
+                    </div>
+
+                    <div class="sentiment-legend">
+                        <div>
+                            <span class="legend-dot positive-dot"></span>
+                            <span>Positive</span>
+                            <strong>64.32%</strong>
+                        </div>
+                        <div>
+                            <span class="legend-dot negative-dot"></span>
+                            <span>Negative</span>
+                            <strong>35.68%</strong>
+                        </div>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span class="footer-icon">✦</span>
+                        <span>From customer feedback to product intelligence</span>
+                    </div>
+                </div>
+
+                <div class="floating-tag tag-top">
+                    <span class="tag-icon">◈</span>
+                    Semantic discovery
+                </div>
+
+                <div class="floating-tag tag-bottom">
+                    <span class="tag-icon">✧</span>
+                    AI-powered insights
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip" id="platform">
+            <div class="trust-item">
+                <strong>01</strong>
+                <span>Understand feedback</span>
+            </div>
+            <div class="trust-item">
+                <strong>02</strong>
+                <span>Discover patterns</span>
+            </div>
+            <div class="trust-item">
+                <strong>03</strong>
+                <span>Generate intelligence</span>
+            </div>
+            <div class="trust-item">
+                <strong>04</strong>
+                <span>Inform decisions</span>
+            </div>
+        </section>
+
+        <section class="capabilities-section" id="capabilities">
+            <div class="section-heading">
+                <span class="section-eyebrow">THE INTELLIGENCE LAYER</span>
+                <h2>More than sentiment.<br><span class="muted-heading">A deeper view of feedback.</span></h2>
+                <p>
+                    A connected analytical workflow that combines machine
+                    learning and generative AI to reveal what aggregated
+                    customer experiences can tell us.
+                </p>
+            </div>
+
+            <div class="capability-grid">
+
+                <article class="capability-card">
+                    <div class="capability-icon">◉</div>
+                    <span class="capability-number">01 / ANALYTICS</span>
+                    <h3>Sentiment intelligence</h3>
+                    <p>
+                        Examine model-predicted positive and negative
+                        sentiment patterns across product-level feedback.
+                    </p>
+                    <a href="{{ url_for('main.dashboard') }}">Explore analytics <span>→</span></a>
+                </article>
+
+                <article class="capability-card">
+                    <div class="capability-icon">⌘</div>
+                    <span class="capability-number">02 / DISCOVERY</span>
+                    <h3>Semantic clustering</h3>
+                    <p>
+                        Discover groups of products with related feedback
+                        characteristics through semantic representations.
+                    </p>
+                    <a href="{{ url_for('main.dashboard') }}">Explore clusters <span>→</span></a>
+                </article>
+
+                <article class="capability-card">
+                    <div class="capability-icon">✧</div>
+                    <span class="capability-number">03 / GENERATIVE AI</span>
+                    <h3>Evidence-informed insights</h3>
+                    <p>
+                        Generate product summaries, comparative analysis,
+                        structured feedback extraction, and business recommendations.
+                    </p>
+                    <a href="{{ url_for('main.insights') }}">Explore AI insights <span>→</span></a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="closing-section">
+            <div>
+                <span class="section-eyebrow">TURN SIGNALS INTO UNDERSTANDING</span>
+                <h2>Let customer feedback<br>shape better decisions.</h2>
+            </div>
+
+            <a href="{{ url_for('main.dashboard') }}" class="btn-primary">
+                Enter Experia Intelligence
+                <span>→</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="{{ url_for('main.index') }}" class="brand footer-brand">
+            <span class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="brand-name">experia<span> intelligence</span></span>
+        </a>
+
+        <p>AI-powered customer feedback intelligence platform.</p>
+        <span>© 2026 Experia Intelligence</span>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
